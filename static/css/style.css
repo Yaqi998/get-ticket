@@ -1,0 +1,74 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: #f5f5f5;
+    color: #333;
+    line-height: 1.6;
+}
+
+.navbar {
+    background: #1a1a2e;
+    color: #fff;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.navbar .logo { color: #e94560; text-decoration: none; font-size: 1.4rem; font-weight: 700; }
+.nav-links a { color: #ccc; text-decoration: none; margin-left: 1.5rem; }
+.nav-links a:hover { color: #fff; }
+.nav-links span { color: #aaa; }
+
+.container { max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
+
+.form-card {
+    background: #fff;
+    border-radius: 8px;
+    padding: 2rem;
+    max-width: 420px;
+    margin: 3rem auto;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+.form-card.wide { max-width: 600px; }
+
+.form-card h1 { margin-bottom: 1.5rem; }
+.form-card label { display: block; margin-top: 1rem; font-weight: 600; font-size: 0.9rem; }
+.form-card input, .form-card select {
+    width: 100%;
+    padding: 0.6rem;
+    margin-top: 0.3rem;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 1rem;
+}
+.form-card button, .btn {
+    display: inline-block;
+    margin-top: 1.5rem;
+    padding: 0.7rem 1.5rem;
+    background: #e94560;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1rem;
+    text-decoration: none;
+}
+.btn-secondary { background: #666; }
+.btn:hover { opacity: 0.9; }
+
+.error { background: #ffe0e0; color: #c00; padding: 0.8rem; border-radius: 4px; margin-bottom: 1rem; }
+
+.section { margin-bottom: 2rem; }
+.section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+
+table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+th, td { text-align: left; padding: 0.75rem 1rem; border-bottom: 1px solid #eee; }
+th { background: #1a1a2e; color: #fff; font-weight: 600; }
+
+.step { display: none; }
+.step.active { display: block; }
+.step-buttons { display: flex; gap: 1rem; }
+
+p { margin-top: 1rem; }
+p a { color: #e94560; }

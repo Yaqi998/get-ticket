@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}New Event — Get Ticket{% endblock %}
+{% block content %}
+<div class="form-card wide">
+    <h1>New Event & Booking</h1>
+    <div id="error" class="error" style="display:none"></div>
+
+    <form id="eventForm">
+        <!-- Step 1: Event Details -->
+        <div class="step active" data-step="1">
+            <h2>Step 1: Event Details</h2>
+            <label for="event_website">Event Website URL</label>
+            <input type="url" id="event_website" required>
+            <label for="event_start_time">Event Start Time</label>
+            <input type="datetime-local" id="event_start_time" required>
+            <label for="booking_start_time">Booking Opens At</label>
+            <input type="datetime-local" id="booking_start_time" required>
+            <button type="button" class="btn" onclick="nextStep(2)">Next</button>
+        </div>
+
+        <!-- Step 2: Booking Preferences -->
+        <div class="step" data-step="2">
+            <h2>Step 2: Booking Preferences</h2>
+            <label for="start_date">Start Date</label>
+            <input type="date" id="start_date" required>
+            <label for="end_date">End Date</label>
+            <input type="date" id="end_date" required>
+            <label for="booking_mode">Booking Mode</label>
+            <select id="booking_mode">
+                <option value="flexible_single">Flexible Single (stop on first success)</option>
+                <option value="all_dates">All Dates (book every date independently)</option>
+            </select>
+            <div class="step-buttons">
+                <button type="button" class="btn btn-secondary" onclick="nextStep(1)">Back</button>
+                <button type="submit" class="btn">Submit</button>
+            </div>
+        </div>
+    </form>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="/static/js/form.js"></script>
+{% endblock %}

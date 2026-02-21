@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Register — Get Ticket{% endblock %}
+{% block content %}
+<div class="form-card">
+    <h1>Register</h1>
+    <div id="error" class="error" style="display:none"></div>
+    <form id="registerForm">
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" required>
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" required>
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" required>
+        <label for="phone_number">Phone (optional)</label>
+        <input type="text" id="phone_number" name="phone_number">
+        <button type="submit">Register</button>
+    </form>
+    <p>Already have an account? <a href="/login">Login</a></p>
+</div>
+<script>
+document.getElementById('registerForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const body = {
+        username: document.getElementById('username').value,
+        password: document.getElementById('password').value,
+        email: document.getElementById('email').value,
+    };
+    const phone = document.getElementById('phone_number').value;
+    if (phone) body.phone_number = phone;
+
+    const res = await fetch('/api/auth/register', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body),
+    });
+    if (res.ok) {
+        window.location.href = '/login';
+    } else {
+        const data = await res.json();
+        const err = document.getElementById('error');
+        err.textContent = data.detail;
+        err.style.display = 'block';
+    }
+});
+</script>
+{% endblock %}

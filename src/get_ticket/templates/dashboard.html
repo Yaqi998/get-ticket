@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — Get Ticket{% endblock %}
+{% block content %}
+<h1>Dashboard</h1>
+
+<section class="section">
+    <div class="section-header">
+        <h2>Your Events</h2>
+        <a href="/events/new" class="btn">+ New Event</a>
+    </div>
+    <div id="events">Loading...</div>
+</section>
+
+<section class="section">
+    <h2>Your Bookings</h2>
+    <div id="bookings">Loading...</div>
+</section>
+
+<script>
+async function loadEvents() {
+    const res = await fetch('/api/events/');
+    if (res.status === 401) { window.location.href = '/login'; return; }
+    const events = await res.json();
+    const el = document.getElementById('events');
+    if (!events.length) { el.innerHTML = '<p>No events yet.</p>'; return; }
+    el.innerHTML = '<table><tr><th>Website</th><th>Event Start</th><th>Booking Opens</th><th></th></tr>' +
+        events.map(e => `<tr>
+            <td>${e.event_website}</td>
+            <td>${new Date(e.event_start_time).toLocaleString()}</td>
+            <td>${new Date(e.booking_start_time).toLocaleString()}</td>
+            <td><button onclick="deleteEvent(${e.event_id})">Delete</button></td>
+        </tr>`).join('') + '</table>';
+}
+
+async function loadBookings() {
+    const res = await fetch('/api/bookings/');
+    const bookings = await res.json();
+    const el = document.getElementById('bookings');
+    if (!bookings.length) { el.innerHTML = '<p>No bookings yet.</p>'; return; }
+    el.innerHTML = '<table><tr><th>Date</th><th>Mode</th><th>Status</th><th>Group</th><th></th></tr>' +
+        bookings.map(b => `<tr>
+            <td>${b.booking_date}</td>
+            <td>${b.booking_mode}</td>
+            <td>${b.success === null ? 'Pending' : b.success ? 'Booked' : 'Failed'}</td>
+            <td>${b.group_id.slice(0,8)}</td>
+            <td>${b.success === null ? `<button onclick="cancelGroup('${b.group_id}')">Cancel</button>` : ''}</td>
+        </tr>`).join('') + '</table>';
+}
+
+async function deleteEvent(id) {
+    await fetch(`/api/events/${id}`, { method: 'DELETE' });
+    loadEvents();
+}
+
+async function cancelGroup(gid) {
+    await fetch(`/api/bookings/group/${gid}`, { method: 'DELETE' });
+    loadBookings();
+}
+
+loadEvents();
+loadBookings();
+</script>
+{% endblock %}

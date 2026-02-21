@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Login — Get Ticket{% endblock %}
+{% block content %}
+<div class="form-card">
+    <h1>Login</h1>
+    <div id="error" class="error" style="display:none"></div>
+    <form id="loginForm">
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" required>
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" required>
+        <button type="submit">Login</button>
+    </form>
+    <p>Don't have an account? <a href="/register">Register</a></p>
+</div>
+<script>
+document.getElementById('loginForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const res = await fetch('/api/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+            username: document.getElementById('username').value,
+            password: document.getElementById('password').value,
+        }),
+    });
+    if (res.ok) {
+        window.location.href = '/dashboard';
+    } else {
+        const data = await res.json();
+        const err = document.getElementById('error');
+        err.textContent = data.detail;
+        err.style.display = 'block';
+    }
+});
+</script>
+{% endblock %}
